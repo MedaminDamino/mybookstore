@@ -1,0 +1,29 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ book.title }} - MyBookstore{% endblock %}
+
+{% block body %}
+    <div class='row g-4'>
+        <div class='col-md-4'>
+            {% if book.coverImageName %}
+                <img src='{{ asset('uploads/covers/' ~ book.coverImageName) }}' class='img-fluid rounded shadow-sm' alt='{{ book.title }}'>
+            {% else %}
+                <div class='ratio ratio-2x3 bg-secondary rounded'></div>
+            {% endif %}
+        </div>
+        <div class='col-md-8'>
+            <h1 class='h3'>{{ book.title }}</h1>
+            <p class='text-muted mb-2'>{{ 'books.publisher_label'|trans }}: {{ book.publisher.name }}</p>
+            <p class='text-muted mb-2'>{{ 'books.category_label'|trans }}: {{ book.category.name }}</p>
+            <p class='text-muted mb-3'>{{ 'books.authors_label'|trans }}: {{ book.authors|map(a => a.name)|join(', ') }}</p>
+            <p>{{ book.description }}</p>
+            <div class='d-flex align-items-center gap-3'>
+                <span class='h5 mb-0'>{{ book.price }} {{ 'books.currency'|trans }}</span>
+                <form method='post' action='{{ path('cart_add', {id: book.id}) }}'>
+                    <input type='hidden' name='_token' value='{{ csrf_token('add_to_cart_' ~ book.id) }}'>
+                    <button class='btn btn-primary' type='submit'>{{ 'books.add_to_cart'|trans }}</button>
+                </form>
+            </div>
+        </div>
+    </div>
+{% endblock %}

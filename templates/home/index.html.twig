@@ -1,0 +1,137 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'home.title'|trans }} - MyBookstore{% endblock %}
+
+{% block body %}
+    {# Hero Section - Minimal Editorial Style #}
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h1 class="display-1">Curated stories for the <span class="text-accent">academic</span> mind.</h1>
+                    <p class="lead mb-4">Discover a meticulously selected collection of literature, history, and science. From timeless classics to contemporary research, find your next intellectual companion.</p>
+                    <div class="d-flex gap-3">
+                        <a href="{{ path('book_index') }}" class="btn btn-light shadow-sm">{{ 'home.browse_books'|trans }}</a>
+                        <a href="{{ path('category_index') }}" class="btn btn-outline-light">{{ 'home.explore_categories'|trans }}</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {# Stats Section - Sophisticated Minimalism #}
+    <section class="stats-section">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-6 col-md-3">
+                    <div class="stat-item">
+                        <div class="stat-number">{{ stats.books|default(0) }}</div>
+                        <div class="stat-label">{{ 'home.books_available'|trans }}</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="stat-item">
+                        <div class="stat-number">{{ stats.categories|default(0) }}</div>
+                        <div class="stat-label">{{ 'home.categories'|trans }}</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="stat-item">
+                        <div class="stat-number">{{ stats.authors|default(0) }}</div>
+                        <div class="stat-label">{{ 'home.authors'|trans }}</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="stat-item">
+                        <div class="stat-number">{{ stats.publishers|default(0) }}</div>
+                        <div class="stat-label">{{ 'publishers.title'|trans }}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {# Featured Books - Clean Grid #}
+    <section class="py-5">
+        <div class="container py-lg-5">
+            <div class="d-flex justify-content-between align-items-end mb-5">
+                <div>
+                    <h2 class="mb-2">{{ 'home.featured_books'|trans }}</h2>
+                    <p class="text-muted mb-0">Selection of our most recent acquisitions.</p>
+                </div>
+                <a href="{{ path('book_index') }}" class="text-accent fw-medium d-flex align-items-center gap-2">
+                    {{ 'common.view_all'|trans }} <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+            
+            <div class="row g-4">
+                {% for book in featuredBooks %}
+                    <div class="col-sm-6 col-md-4 col-xl-3">
+                        {{ include('components/_book_card.html.twig', {book: book}) }}
+                    </div>
+                {% else %}
+                    <div class="col-12">
+                        {{ include('components/_empty_state.html.twig', {
+                            message: 'home.no_books_found'|trans,
+                            icon: 'bi-journal-x'
+                        }) }}
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    {# Categories Showcase - Clean Editorial Grid #}
+    <section class="py-5 bg-subtle border-top border-bottom">
+        <div class="container py-lg-5">
+            <div class="text-center mb-5">
+                <h2 class="mb-2">Popular Categories</h2>
+                <p class="text-muted">Explore our extensive library by subject and genre.</p>
+            </div>
+            
+            <div class="row g-4 justify-content-center">
+                {% for category in categories|slice(0, 6) %}
+                    <div class="col-sm-6 col-md-4 col-xl-2">
+                        {% set cat_name = category.name|lower %}
+                        {% set cat_class = "" %}
+                        {% set cat_img = "" %}
+                        
+                        {# Dynamic mapping for illustrations #}
+                        {% if "programming" in cat_name or "web" in cat_name %}
+                            {% set cat_img = asset('assets/images/categories/programming.png') %}
+                        {% elseif "art" in cat_name %}
+                            {% set cat_img = asset('assets/images/categories/art.png') %}
+                        {% elseif "philosophy" in cat_name %}
+                            {% set cat_img = asset('assets/images/categories/philosophy.png') %}
+                        {% endif %}
+                        
+                        {# Fallback patterns if no image #}
+                        {% if not cat_img %}
+                            {% set cat_class = loop.index is odd ? "cat-pattern-dots" : "cat-pattern-lines" %}
+                        {% endif %}
+
+                        <a href="{{ path('book_index', {category: category.id}) }}" class="category-card {{ cat_class }}">
+                            <div class="category-card-visual">
+                                {% if cat_img %}
+                                    <img src="{{ cat_img }}" alt="{{ category.name }}" class="category-card-image">
+                                {% endif %}
+                            </div>
+                            <div class="category-card-content">
+                                <h3 class="category-card-title">{{ category.name }}</h3>
+                                <div class="category-card-subtitle">
+                                    {{ category.books|length }} {{ category.books|length > 1 ? 'books' : 'book' }}
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                {% endfor %}
+            </div>
+            
+            <div class="text-center mt-5">
+                <a href="{{ path('category_index') }}" class="btn btn-outline-primary px-4 py-2">
+                    View all Categories
+                </a>
+            </div>
+        </div>
+    </section>
+{% endblock %}

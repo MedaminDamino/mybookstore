@@ -1,0 +1,28 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'Edit address'|trans }} - MyBookstore{% endblock %}
+
+{% block body %}
+    <div class='row justify-content-center'>
+        <div class='col-md-8'>
+            <div class='card shadow-sm'>
+                <div class='card-body'>
+                    <h1 class='h4 mb-3'>{{ 'Edit address'|trans }}</h1>
+                    {{ form_start(addressForm) }}
+                        {{ form_row(addressForm.label) }}
+                        {{ form_row(addressForm.fullName) }}
+                        {{ form_row(addressForm.phone) }}
+                        {{ form_row(addressForm.street) }}
+                        <div class='row g-3'>
+                            <div class='col-md-6'>{{ form_row(addressForm.city) }}</div>
+                            <div class='col-md-6'>{{ form_row(addressForm.zip) }}</div>
+                        </div>
+                        {{ form_row(addressForm.country) }}
+                        {{ form_row(addressForm.isDefault) }}
+                        <button class='btn btn-primary mt-2'>{{ 'Save address'|trans }}</button>
+                    {{ form_end(addressForm) }}
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

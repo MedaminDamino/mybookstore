@@ -1,0 +1,130 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Checkout - MyBookstore{% endblock %}
+
+{% block body %}
+    <div class="container py-4">
+        <h1 class="mb-4">
+            <i class="bi bi-credit-card"></i> Checkout
+        </h1>
+
+        <div class="row">
+            <div class="col-lg-8">
+                {# Show existing addresses as optional cards #}
+                {% if existingAddresses|length > 0 %}
+                    <div class="card shadow-sm mb-4">
+                        <div class="card-header">
+                            <h5 class="mb-0"><i class="bi bi-bookmark-heart"></i> Use a Saved Address</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row g-3">
+                                {% for savedAddress in existingAddresses %}
+                                    <div class="col-md-6">
+                                        <div class="border rounded p-3 h-100">
+                                            <h6 class="mb-2">
+                                                {% if savedAddress.label %}
+                                                    {{ savedAddress.label }}
+                                                    {% if savedAddress.isDefault %}
+                                                        <span class="badge bg-primary">Default</span>
+                                                    {% endif %}
+                                                {% else %}
+                                                    Address #{{ savedAddress.id }}
+                                                {% endif %}
+                                            </h6>
+                                            <p class="small text-muted mb-2">
+                                                {{ savedAddress.fullName }}<br>
+                                                {{ savedAddress.street }}<br>
+                                                {{ savedAddress.city }}, {{ savedAddress.zip }}<br>
+                                                {{ savedAddress.country }}
+                                            </p>
+                                            <a href="{{ path('checkout_index', {use_address: savedAddress.id}) }}" class="btn btn-sm btn-outline-primary">
+                                                <i class="bi bi-check-circle"></i> Use This Address
+                                            </a>
+                                        </div>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                            <hr class="my-3">
+                            <p class="text-muted small mb-0">Or fill in a new address below:</p>
+                        </div>
+                    </div>
+                {% endif %}
+
+                {# Shipping Address Form #}
+                <div class="card shadow-sm mb-4">
+                    <div class="card-header text-white">
+                        <h5 class="mb-0">
+                            <i class="bi bi-geo-alt"></i> Shipping Address
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        {{ form_start(form) }}
+                            <div class="row g-3">
+                                <div class="col-md-12">
+                                    {{ form_row(form.fullName) }}
+                                </div>
+                                <div class="col-md-6">
+                                    {{ form_row(form.phone) }}
+                                </div>
+                                <div class="col-md-6">
+                                    {{ form_row(form.label) }}
+                                </div>
+                                <div class="col-md-12">
+                                    {{ form_row(form.street) }}
+                                </div>
+                                <div class="col-md-6">
+                                    {{ form_row(form.city) }}
+                                </div>
+                                <div class="col-md-6">
+                                    {{ form_row(form.zip) }}
+                                </div>
+                                <div class="col-md-12">
+                                    {{ form_row(form.country) }}
+                                </div>
+                            </div>
+                            <div class="mt-4">
+                                <button type="submit" class="btn btn-primary btn-lg">
+                                    <i class="bi bi-arrow-right"></i> Continue to Review
+                                </button>
+                                <a href="{{ path('cart_index') }}" class="btn btn-outline-secondary">
+                                    <i class="bi bi-arrow-left"></i> Back to Cart
+                                </a>
+                            </div>
+                        {{ form_end(form) }}
+                    </div>
+                </div>
+            </div>
+
+            {# Order Summary Sidebar #}
+            <div class="col-lg-4">
+                <div class="card shadow-sm sticky-top">
+                    <div class="card-header text-white">
+                        <h5 class="mb-0">Order Summary</h5>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-group list-group-flush mb-3">
+                            {% for item in cart.items %}
+                                <li class="list-group-item px-0">
+                                    <div class="d-flex justify-content-between align-items-start">
+                                        <div class="flex-grow-1">
+                                            <h6 class="mb-1 small">{{ item.book.title }}</h6>
+                                            <small class="text-muted">Qty: {{ item.quantity }}</small>
+                                        </div>
+                                        <div class="text-end">
+                                            <strong>{{ (item.unitPrice * item.quantity)|number_format(2) }} TND</strong>
+                                        </div>
+                                    </div>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                        <hr>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <strong class="fs-5">Total:</strong>
+                            <strong class="text-primary fs-4">{{ total|number_format(2) }} TND</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,148 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Books - MyBookstore{% endblock %}
+
+{% block body %}
+    <div class="container py-4">
+        <div class="row">
+        {# Filters Sidebar #}
+        <div class="col-lg-3 mb-4">
+            <div class="card shadow-sm">
+                <div class="card-header text-white">
+                    <h5 class="mb-0"><i class="bi bi-funnel"></i> Filters</h5>
+                </div>
+                <div class="card-body">
+                    <form method="get" action="{{ path('book_index') }}">
+                        {# Keyword Search #}
+                        <div class="mb-3">
+                            <label for="keyword" class="form-label">Search</label>
+                            <input type="text" class="form-control" id="keyword" name="keyword" 
+                                   value="{{ filters.keyword }}" placeholder="Title, author...">
+                        </div>
+
+                        {# Category Filter #}
+                        <div class="mb-3">
+                            <label for="category" class="form-label">Category</label>
+                            <select class="form-select" id="category" name="category">
+                                <option value="">All Categories</option>
+                                {% for category in categories %}
+                                    <option value="{{ category.id }}" {{ filters.category == category.id ? 'selected' : '' }}>
+                                        {{ category.name }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        {# Publisher Filter #}
+                        <div class="mb-3">
+                            <label for="publisher" class="form-label">Publisher</label>
+                            <select class="form-select" id="publisher" name="publisher">
+                                <option value="">All Publishers</option>
+                                {% for publisher in publishers %}
+                                    <option value="{{ publisher.id }}" {{ filters.publisher == publisher.id ? 'selected' : '' }}>
+                                        {{ publisher.name }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        {# Author Filter #}
+                        <div class="mb-3">
+                            <label for="author" class="form-label">Author</label>
+                            <select class="form-select" id="author" name="author">
+                                <option value="">All Authors</option>
+                                {% for author in authors %}
+                                    <option value="{{ author.id }}" {{ filters.author == author.id ? 'selected' : '' }}>
+                                        {{ author.name }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        {# Price Range #}
+                        <div class="mb-3">
+                            <label class="form-label">Price Range (TND)</label>
+                            <div class="row g-2">
+                                <div class="col-6">
+                                    <input type="number" class="form-control" name="minPrice" 
+                                           value="{{ filters.minPrice }}" placeholder="Min" step="0.01" min="0">
+                                </div>
+                                <div class="col-6">
+                                    <input type="number" class="form-control" name="maxPrice" 
+                                           value="{{ filters.maxPrice }}" placeholder="Max" step="0.01" min="0">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-search"></i> Apply Filters
+                            </button>
+                            <a href="{{ path('book_index') }}" class="btn btn-outline-secondary">
+                                <i class="bi bi-x-circle"></i> Clear
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        {# Books Grid #}
+        <div class="col-lg-9">
+            {# Sort and Results Count #}
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h2 class="mb-0">Books</h2>
+                    <small class="text-muted">{{ pagination.getTotalItemCount }} book(s) found</small>
+                </div>
+                <div class="d-flex gap-2 align-items-center">
+                    <label for="sort" class="form-label mb-0">Sort by:</label>
+                    <form method="get" action="{{ path('book_index') }}" class="d-flex gap-2">
+                        {% for key, value in filters %}
+                            {% if value %}
+                                <input type="hidden" name="{{ key }}" value="{{ value }}">
+                            {% endif %}
+                        {% endfor %}
+                        <select name="sort" id="sort" class="form-select form-select-sm" onchange="this.form.submit()">
+                            <option value="createdAt" {{ sortBy == 'createdAt' ? 'selected' : '' }}>Newest</option>
+                            <option value="title" {{ sortBy == 'title' ? 'selected' : '' }}>Title A-Z</option>
+                            <option value="price" {{ sortBy == 'price' ? 'selected' : '' }}>Price</option>
+                        </select>
+                        <select name="order" class="form-select form-select-sm" onchange="this.form.submit()">
+                            <option value="ASC" {{ sortOrder == 'ASC' ? 'selected' : '' }}>Ascending</option>
+                            <option value="DESC" {{ sortOrder == 'DESC' ? 'selected' : '' }}>Descending</option>
+                        </select>
+                    </form>
+                </div>
+            </div>
+
+            {# Books Grid #}
+            {% if pagination.getTotalItemCount > 0 %}
+                <div class="row g-4">
+                    {% for book in pagination %}
+                        <div class="col-6 col-md-4 col-lg-3">
+                            {% include 'components/_book_card.html.twig' with {book: book} %}
+                        </div>
+                    {% endfor %}
+                </div>
+
+                {# Pagination #}
+                <div class="mt-4">
+                    {{ knp_pagination_render(pagination) }}
+                </div>
+            {% else %}
+                {% include 'components/_empty_state.html.twig' with {
+                    icon: 'bi-search',
+                    title: 'No Books Found',
+                    message: 'No books match your search criteria. Try adjusting your filters or browse all books.',
+                    cta_text: 'Clear Filters',
+                    cta_url: path('book_index'),
+                    cta_icon: 'bi-x-circle',
+                    secondary_cta_text: 'Browse All Books',
+                    secondary_cta_url: path('book_index')
+                } %}
+            {% endif %}
+        </div>
+    </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'Publishers'|trans }} - MyBookstore{% endblock %}
+
+{% block body %}
+    <h1 class='h3 mb-3'>{{ 'Publishers'|trans }}</h1>
+    <div class='row g-3'>
+        {% for publisher in publishers %}
+            <div class='col-12 col-md-6 col-lg-4'>
+                <div class='card h-100 shadow-sm'>
+                    <div class='card-body'>
+                        <h5 class='card-title'>{{ publisher.name }}</h5>
+                        <p class='text-muted small'>{{ publisher.description }}</p>
+                        <a class='btn btn-outline-primary btn-sm' href='{{ path('book_index', {publisher: publisher.id}) }}'>{{ 'View books'|trans }}</a>
+                    </div>
+                </div>
+            </div>
+        {% else %}
+            <p class='text-muted'>{{ 'No publishers available.'|trans }}</p>
+        {% endfor %}
+    </div>
+{% endblock %}

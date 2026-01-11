@@ -1,0 +1,66 @@
+<footer class="footer">
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-lg-4">
+                <div class="d-flex align-items-center gap-3 mb-4">
+                    <img src="{{ asset('assets/images/logo.png') }}" alt="MyBookstore" height="38" style="filter: brightness(0) invert(1);">
+                    <h5 class="mb-0 fw-bold">MyBookstore</h5>
+                </div>
+                <p class="text-muted small lh-lg">{{ 'footer.description'|trans }}</p>
+                <div class="d-flex gap-3 mt-4">
+                    <a href="#" class="btn btn-sm btn-outline-light border-0 opacity-75" aria-label="Facebook"><i class="bi bi-facebook fs-5"></i></a>
+                    <a href="#" class="btn btn-sm btn-outline-light border-0 opacity-75" aria-label="Twitter"><i class="bi bi-twitter fs-5"></i></a>
+                    <a href="#" class="btn btn-sm btn-outline-light border-0 opacity-75" aria-label="Instagram"><i class="bi bi-instagram fs-5"></i></a>
+                </div>
+            </div>
+            
+            <div class="col-6 col-lg-2">
+                <h6 class="text-uppercase small fw-bold mb-4 opacity-75">{{ 'footer.quick_links'|trans }}</h6>
+                <ul class="list-unstyled">
+                    <li class="mb-2"><a href="{{ path('home') }}">{{ 'nav.home'|trans }}</a></li>
+                    <li class="mb-2"><a href="{{ path('book_index') }}">{{ 'nav.books'|trans }}</a></li>
+                    <li class="mb-2"><a href="{{ path('category_index') }}">{{ 'nav.categories'|trans }}</a></li>
+                    <li class="mb-2"><a href="{{ path('publisher_index') }}">{{ 'publishers.title'|trans }}</a></li>
+                </ul>
+            </div>
+            
+            <div class="col-6 col-lg-2">
+                <h6 class="text-uppercase small fw-bold mb-4 opacity-75">{{ 'footer.account'|trans }}</h6>
+                <ul class="list-unstyled">
+                    {% if app.user %}
+                        <li class="mb-2"><a href="{{ path('profile_index') }}">{{ 'nav.profile'|trans }}</a></li>
+                        <li class="mb-2"><a href="{{ path('order_index') }}">{{ 'nav.orders'|trans }}</a></li>
+                    {% else %}
+                        <li class="mb-2"><a href="{{ path('app_login') }}">{{ 'nav.login'|trans }}</a></li>
+                        <li class="mb-2"><a href="{{ path('app_register') }}">{{ 'nav.register'|trans }}</a></li>
+                    {% endif %}
+                </ul>
+            </div>
+            
+            <div class="col-lg-4">
+                <h6 class="text-uppercase small fw-bold mb-4 opacity-75">{{ 'footer.connect_with_us'|trans }}</h6>
+                <p class="text-muted small mb-4">{{ 'footer.social_message'|trans }}</p>
+                <form action="#" class="newsletter-form">
+                    <div class="input-group">
+                        <input type="email" class="form-control bg-transparent border-secondary text-white small" placeholder="Your email address" aria-label="Email">
+                        <button class="btn btn-accent px-3 py-2 text-white" type="button">Join</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <hr class="my-5 opacity-10">
+        
+        <div class="row align-items-center">
+            <div class="col-md-6 text-center text-md-start">
+                <p class="text-muted small mb-0">&copy; {{ 'now'|date('Y') }} MyBookstore. Published by GLID2.</p>
+            </div>
+            <div class="col-md-6 text-center text-md-end mt-3 mt-md-0">
+                <ul class="list-inline mb-0">
+                    <li class="list-inline-item small"><a href="#" class="text-muted">{{ 'common.privacy_policy'|trans|default('Privacy Policy') }}</a></li>
+                    <li class="list-inline-item small ms-3"><a href="#" class="text-muted">{{ 'common.terms_of_service'|trans|default('Terms of Service') }}</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</footer>

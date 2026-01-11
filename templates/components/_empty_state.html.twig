@@ -1,0 +1,21 @@
+{# Empty State Component #}
+<div class="empty-state">
+    <div class="empty-state-icon">
+        <i class="bi {{ icon|default('bi-inbox') }}"></i>
+    </div>
+    <h3 class="empty-state-title">{{ title|default('empty.no_items'|trans) }}</h3>
+    <p class="empty-state-text">{{ message|default('empty.no_items_message'|trans) }}</p>
+    {% if cta_text is defined and cta_url is defined %}
+        <div class="empty-state-actions">
+            <a href="{{ cta_url }}" class="btn btn-primary">
+                <i class="bi {{ cta_icon|default('bi-plus-circle') }}"></i> {{ cta_text }}
+            </a>
+            {% if secondary_cta_text is defined and secondary_cta_url is defined and secondary_cta_url %}
+                <a href="{{ secondary_cta_url }}" class="btn btn-outline-secondary">
+                    {{ secondary_cta_text }}
+                </a>
+            {% endif %}
+        </div>
+    {% endif %}
+</div>
+

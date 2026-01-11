@@ -1,0 +1,8 @@
+{# Display book cover image in EasyAdmin index page #}
+{% if field.value %}
+    <img src="{{ field.formattedValue }}" 
+         alt="{{ entity.instance.title }}" 
+         style="max-width: 60px; max-height: 80px; object-fit: cover; border-radius: 4px;">
+{% else %}
+    <span class="badge badge-secondary">No cover</span>
+{% endif %}

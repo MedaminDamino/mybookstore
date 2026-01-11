@@ -1,0 +1,47 @@
+{# Book Card Component - Editorial Design #}
+<div class="book-card h-100">
+    <a href="{{ path('book_show', {slug: book.slug ?: book.id}) }}" class="book-card-cover-link shadow-sm" style="border-radius: var(--border-radius);">
+        {% if book.coverImageName %}
+            <img src="{{ asset('uploads/covers/' ~ book.coverImageName) }}" 
+                 alt="{{ book.title }}" 
+                 class="book-card-image"
+                 loading="lazy"
+                 onerror="this.onerror=null; this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        {% endif %}
+        <div class="book-card-placeholder" style="{{ book.coverImageName ? 'display: none;' : '' }}">
+            <div class="placeholder-book-icon">
+                <i class="bi bi-book"></i>
+            </div>
+            <div class="placeholder-book-title px-3">
+                {{ book.title|length > 40 ? book.title|slice(0, 40) ~ '...' : book.title }}
+            </div>
+        </div>
+    </a>
+    
+    <div class="book-card-body">
+        <h3 class="book-card-title h5">
+            <a href="{{ path('book_show', {slug: book.slug ?: book.id}) }}">
+                {{ book.title }}
+            </a>
+        </h3>
+        <p class="book-card-author text-muted">
+            {% for author in book.authors %}
+                {{ author.name }}{% if not loop.last %}, {% endif %}
+            {% endfor %}
+        </p>
+        
+        <div class="d-flex align-items-center justify-content-between mt-auto">
+            <div class="book-card-price">{{ book.price|number_format(2) }} {{ 'books.currency'|trans }}</div>
+            {% if book.stock > 0 %}
+                <form action="{{ path('cart_add', {id: book.id}) }}" method="post" class="d-inline">
+                    <input type="hidden" name="_token" value="{{ csrf_token('add_to_cart_' ~ book.id) }}">
+                    <button type="submit" class="btn btn-primary btn-sm px-3 shadow-sm">
+                        <i class="bi bi-plus-lg"></i> {{ 'books.add_to_cart'|trans }}
+                    </button>
+                </form>
+            {% else %}
+                <span class="badge bg-subtle text-muted fw-normal border">{{ 'books.out_of_stock'|trans }}</span>
+            {% endif %}
+        </div>
+    </div>
+</div>

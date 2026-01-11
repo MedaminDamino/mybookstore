@@ -1,0 +1,249 @@
+# Navigation
+nav.home: Accueil
+nav.books: Livres
+nav.categories: Catégories
+nav.all_categories: Toutes les catégories
+nav.cart: Panier
+nav.login: Connexion
+nav.register: S'inscrire
+nav.logout: Déconnexion
+nav.profile: Profil
+nav.orders: Commandes
+nav.dashboard: Tableau de bord
+nav.search_placeholder: Rechercher des livres...
+
+# Common
+common.search: Rechercher
+common.apply: Appliquer
+common.clear: Effacer
+common.cancel: Annuler
+common.confirm: Confirmer
+common.save: Enregistrer
+common.edit: Modifier
+common.delete: Supprimer
+common.remove: Retirer
+common.close: Fermer
+common.back: Retour
+common.next: Suivant
+common.previous: Précédent
+common.continue: Continuer
+common.continue_shopping: Continuer les achats
+common.view_all: Voir tout
+common.view_more: Voir plus
+common.loading: Chargement...
+common.no_results: Aucun résultat trouvé
+common.all_rights_reserved: Tous droits réservés
+
+# Home Page
+home.title: Accueil
+home.welcome: Bienvenue sur MyBookstore
+home.hero_text: Découvrez des milliers de livres de vos auteurs préférés. Trouvez votre prochaine grande lecture dès aujourd'hui !
+home.browse_books: Parcourir les livres
+home.explore_categories: Explorer les catégories
+home.stats_books: Livres disponibles
+home.stats_categories: Catégories
+home.stats_authors: Auteurs
+home.featured_books: Livres en vedette
+home.browse_by_category: Parcourir par catégorie
+home.top_publishers: Meilleurs éditeurs
+home.view_books: Voir les livres
+home.no_featured_books: Aucun livre en vedette
+home.no_featured_message: Nous mettons actuellement à jour notre collection en vedette. Revenez bientôt pour découvrir des livres extraordinaires !
+home.browse_all_books: Parcourir tous les livres
+home.load_demo_data: Charger les données de démo
+home.no_categories: Aucune catégorie disponible
+home.no_categories_message: Les catégories apparaîtront ici une fois ajoutées au catalogue.
+
+# Books
+books.title: Livres
+books.filters: Filtres
+books.search: Rechercher
+books.search_placeholder: Titre, auteur...
+books.category: Catégorie
+books.all_categories: Toutes les catégories
+books.publisher: Éditeur
+books.all_publishers: Tous les éditeurs
+books.author: Auteur
+books.all_authors: Tous les auteurs
+books.price_range: Fourchette de prix (TND)
+books.price_min: Min
+books.price_max: Max
+books.apply_filters: Appliquer les filtres
+books.sort_by: "Trier par :"
+books.sort_newest: Plus récents
+books.sort_title: Titre A-Z
+books.sort_price: Prix
+books.sort_ascending: Croissant
+books.sort_descending: Décroissant
+books.found_count: livre(s) trouvé(s)
+books.no_books_found: Aucun livre trouvé
+books.no_books_message: Aucun livre ne correspond à vos critères de recherche. Essayez d'ajuster vos filtres ou parcourez tous les livres.
+books.clear_filters: Effacer les filtres
+books.browse_all: Parcourir tous les livres
+books.publisher_label: Éditeur
+books.category_label: Catégorie
+books.authors_label: Auteurs
+books.add_to_cart: Ajouter au panier
+books.out_of_stock: Rupture de stock
+books.only_left: Plus que %count% disponibles
+books.currency: TND
+books.currency_eur: EUR
+
+# Cart
+cart.title: Panier
+cart.your_cart: Votre panier
+cart.items_count: article
+cart.items_count_plural: articles
+cart.book: Livre
+cart.unit_price: Prix unitaire
+cart.quantity: Quantité
+cart.total: Total
+cart.update: Mettre à jour
+cart.update_quantity: Mettre à jour la quantité
+cart.remove: Retirer
+cart.remove_from_cart: Retirer du panier
+cart.grand_total: Total général
+cart.proceed_to_checkout: Procéder au paiement
+cart.empty_cart: Votre panier est vide
+cart.empty_message: Ajoutez des livres à votre panier pour continuer vos achats.
+cart.browse_books: Parcourir les livres
+cart.confirm_remove: Êtes-vous sûr de vouloir retirer "%title%" de votre panier ?
+
+# Checkout
+checkout.title: Paiement
+checkout.shipping_address: Adresse de livraison
+checkout.use_saved_address: Utiliser une adresse enregistrée
+checkout.use_this_address: Utiliser cette adresse
+checkout.or_fill_new: "Ou remplissez une nouvelle adresse ci-dessous :"
+checkout.continue_to_review: Continuer vers la révision
+checkout.back_to_cart: Retour au panier
+checkout.review_title: Réviser votre commande
+checkout.review_order: Réviser la commande
+checkout.order_items: Articles de la commande
+checkout.order_total: Total de la commande
+checkout.subtotal: Sous-total
+checkout.shipping: Livraison
+checkout.shipping_free: Gratuit
+checkout.confirm_order: Confirmer la commande
+checkout.change_address: Changer l'adresse
+checkout.complete_title: Commande confirmée
+checkout.order_confirmed: Votre commande a été confirmée avec succès !
+checkout.order_summary: Résumé de la commande
+
+# Forms
+form.full_name: Nom complet
+form.full_name_placeholder: Jean Dupont
+form.phone: Numéro de téléphone
+form.phone_placeholder: "+33 1 23 45 67 89"
+form.street: Adresse
+form.street_placeholder: "123 Rue principale"
+form.city: Ville
+form.city_placeholder: Paris
+form.zip: Code postal
+form.zip_placeholder: "75001"
+form.country: Pays
+form.label: Libellé de l'adresse (ex. Domicile, Travail)
+form.label_placeholder: ex. Domicile, Travail
+form.set_as_default: Définir comme adresse par défaut
+form.email: E-mail
+form.password: Mot de passe
+form.confirm_password: Confirmer le mot de passe
+form.first_name: Prénom
+form.last_name: Nom
+form.agree_terms: J'accepte les termes et conditions
+
+# Profile
+profile.title: Profil
+profile.my_profile: Mon profil
+profile.addresses: Adresses
+profile.edit_address: Modifier l'adresse
+profile.add_address: Ajouter une adresse
+profile.orders: Commandes
+profile.change_password: Changer le mot de passe
+profile.save_changes: Enregistrer les modifications
+
+# Orders
+orders.title: Commandes
+orders.my_orders: Mes commandes
+orders.order_number: Commande #
+orders.order_date: Date de commande
+orders.status: Statut
+orders.total: Total
+orders.view_details: Voir les détails
+orders.no_orders: Aucune commande pour le moment
+orders.no_orders_message: Vous n'avez pas encore passé de commande. Commencez vos achats pour voir vos commandes ici.
+
+# Categories
+categories.title: Catégories
+categories.all_categories: Toutes les catégories
+categories.no_categories: Aucune catégorie disponible
+categories.browse_books: Parcourir les livres
+
+# Publishers
+publishers.title: Éditeurs
+publishers.all_publishers: Tous les éditeurs
+publishers.no_publishers: Aucun éditeur disponible
+
+# Auth
+auth.login: Connexion
+auth.login_title: Se connecter à MyBookstore
+auth.register: S'inscrire
+auth.register_title: Créer un compte
+auth.email: Adresse e-mail
+auth.password: Mot de passe
+auth.remember_me: Se souvenir de moi
+auth.forgot_password: Mot de passe oublié ?
+auth.already_have_account: Vous avez déjà un compte ?
+auth.dont_have_account: Vous n'avez pas de compte ?
+
+# Messages
+message.cart_empty: Votre panier est vide.
+message.cart_added: Livre ajouté au panier.
+message.cart_updated: Panier mis à jour.
+message.item_removed: Article retiré du panier.
+message.order_confirmed: Votre commande a été confirmée avec succès !
+message.address_saved: Adresse de livraison enregistrée.
+message.invalid_token: Jeton de sécurité invalide. Veuillez réessayer.
+message.invalid_cart_token: Jeton de panier invalide.
+message.book_out_of_stock: Ce livre est en rupture de stock.
+message.not_enough_stock: Stock insuffisant disponible.
+message.profile_updated: Profil mis à jour avec succès.
+message.password_changed: Mot de passe changé avec succès.
+message.invalid_address: Adresse invalide sélectionnée.
+message.invalid_shipping_address: Adresse de livraison invalide. Veuillez fournir une nouvelle adresse.
+message.provide_shipping_address: Veuillez fournir une adresse de livraison.
+
+# Errors
+error.404_title: Page non trouvée
+error.404_message: La page que vous recherchez n'existe pas.
+error.500_title: Erreur serveur
+error.500_message: Quelque chose s'est mal passé de notre côté. Veuillez réessayer plus tard.
+error.access_denied: Accès refusé
+error.not_found: Non trouvé
+
+# Empty States
+empty.no_items: Aucun article trouvé
+empty.no_items_message: Il n'y a aucun article à afficher pour le moment.
+
+# Footer
+footer.quick_links: Liens rapides
+footer.account: Compte
+footer.connect_with_us: Connectez-vous avec nous
+footer.social_message: Suivez-nous sur les réseaux sociaux pour les dernières mises à jour et recommandations de livres.
+footer.description: Votre librairie en ligne de confiance pour des livres de qualité et un excellent service. Découvrez votre prochaine grande lecture dès aujourd'hui.
+
+# Language Switcher
+lang.english: Anglais
+lang.french: Français
+lang.arabic: Arabe
+lang.switch: Changer de langue
+
+# Admin/Dashboard
+admin.dashboard: Tableau de bord
+admin.books: Livres
+admin.categories: Catégories
+admin.authors: Auteurs
+admin.publishers: Éditeurs
+admin.orders: Commandes
+admin.users: Utilisateurs
+admin.addresses: Adresses

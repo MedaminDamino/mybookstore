@@ -1,0 +1,21 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'Categories'|trans }} - MyBookstore{% endblock %}
+
+{% block body %}
+    <h1 class='h3 mb-3'>{{ 'Categories'|trans }}</h1>
+    <div class='row g-3'>
+        {% for category in categories %}
+            <div class='col-12 col-md-6 col-lg-4'>
+                <div class='card h-100 shadow-sm'>
+                    <div class='card-body d-flex justify-content-between align-items-center'>
+                        <span class='fw-semibold'>{{ category.name }}</span>
+                        <a class='btn btn-outline-primary btn-sm' href='{{ path('book_index', {category: category.id}) }}'>{{ 'View books'|trans }}</a>
+                    </div>
+                </div>
+            </div>
+        {% else %}
+            <p class='text-muted'>{{ 'No categories available.'|trans }}</p>
+        {% endfor %}
+    </div>
+{% endblock %}

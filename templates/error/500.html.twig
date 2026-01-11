@@ -1,0 +1,24 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Server Error - MyBookstore{% endblock %}
+
+{% block body %}
+    <div class="container py-5">
+        <div class="row justify-content-center">
+        <div class="col-lg-6 text-center">
+            <div class="card shadow-lg border-0">
+                <div class="card-body p-5">
+                    <i class="bi bi-x-circle" style="font-size: 5rem; color: var(--danger);"></i>
+                    <h1 class="display-1 fw-bold mt-3">500</h1>
+                    <h2 class="mb-4">Server Error</h2>
+                    <p class="text-muted mb-4">Something went wrong on our end. Please try again later.</p>
+                    <a href="{{ path('home') }}" class="btn btn-primary btn-lg">
+                        <i class="bi bi-house"></i> Go Home
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+{% endblock %}
+

@@ -1,0 +1,249 @@
+# Navigation
+nav.home: الرئيسية
+nav.books: الكتب
+nav.categories: الفئات
+nav.all_categories: جميع الفئات
+nav.cart: السلة
+nav.login: تسجيل الدخول
+nav.register: التسجيل
+nav.logout: تسجيل الخروج
+nav.profile: الملف الشخصي
+nav.orders: الطلبات
+nav.dashboard: لوحة التحكم
+nav.search_placeholder: البحث عن الكتب...
+
+# Common
+common.search: بحث
+common.apply: تطبيق
+common.clear: مسح
+common.cancel: إلغاء
+common.confirm: تأكيد
+common.save: حفظ
+common.edit: تعديل
+common.delete: حذف
+common.remove: إزالة
+common.close: إغلاق
+common.back: رجوع
+common.next: التالي
+common.previous: السابق
+common.continue: متابعة
+common.continue_shopping: متابعة التسوق
+common.view_all: عرض الكل
+common.view_more: عرض المزيد
+common.loading: جاري التحميل...
+common.no_results: لم يتم العثور على نتائج
+common.all_rights_reserved: جميع الحقوق محفوظة
+
+# Home Page
+home.title: الرئيسية
+home.welcome: مرحباً بك في متجر الكتب
+home.hero_text: اكتشف آلاف الكتب من مؤلفيك المفضلين. ابحث عن قراءتك القادمة اليوم!
+home.browse_books: تصفح الكتب
+home.explore_categories: استكشف الفئات
+home.stats_books: الكتب المتاحة
+home.stats_categories: الفئات
+home.stats_authors: المؤلفون
+home.featured_books: الكتب المميزة
+home.browse_by_category: تصفح حسب الفئة
+home.top_publishers: أهم الناشرين
+home.view_books: عرض الكتب
+home.no_featured_books: لا توجد كتب مميزة
+home.no_featured_message: نقوم حالياً بتحديث مجموعتنا المميزة. تحقق مرة أخرى قريباً للحصول على كتب رائعة!
+home.browse_all_books: تصفح جميع الكتب
+home.load_demo_data: تحميل بيانات تجريبية
+home.no_categories: لا توجد فئات متاحة
+home.no_categories_message: ستظهر الفئات هنا بمجرد إضافتها إلى الكتالوج.
+
+# Books
+books.title: الكتب
+books.filters: المرشحات
+books.search: بحث
+books.search_placeholder: العنوان، المؤلف...
+books.category: الفئة
+books.all_categories: جميع الفئات
+books.publisher: الناشر
+books.all_publishers: جميع الناشرين
+books.author: المؤلف
+books.all_authors: جميع المؤلفين
+books.price_range: نطاق السعر (د.ت)
+books.price_min: الحد الأدنى
+books.price_max: الحد الأقصى
+books.apply_filters: تطبيق المرشحات
+books.sort_by: "ترتيب حسب:"
+books.sort_newest: الأحدث
+books.sort_title: العنوان أ-ي
+books.sort_price: السعر
+books.sort_ascending: تصاعدي
+books.sort_descending: تنازلي
+books.found_count: كتاب(كتب) موجود
+books.no_books_found: لم يتم العثور على كتب
+books.no_books_message: لا توجد كتب تطابق معايير البحث الخاصة بك. حاول تعديل المرشحات أو تصفح جميع الكتب.
+books.clear_filters: مسح المرشحات
+books.browse_all: تصفح جميع الكتب
+books.publisher_label: الناشر
+books.category_label: الفئة
+books.authors_label: المؤلفون
+books.add_to_cart: إضافة إلى السلة
+books.out_of_stock: غير متوفر
+books.only_left: متبقي فقط %count%
+books.currency: د.ت
+books.currency_eur: يورو
+
+# Cart
+cart.title: السلة
+cart.your_cart: سلتك
+cart.items_count: عنصر
+cart.items_count_plural: عناصر
+cart.book: الكتاب
+cart.unit_price: السعر الوحدة
+cart.quantity: الكمية
+cart.total: الإجمالي
+cart.update: تحديث
+cart.update_quantity: تحديث الكمية
+cart.remove: إزالة
+cart.remove_from_cart: إزالة من السلة
+cart.grand_total: الإجمالي الكلي
+cart.proceed_to_checkout: المتابعة إلى الدفع
+cart.empty_cart: سلتك فارغة
+cart.empty_message: أضف بعض الكتب إلى سلتك لمتابعة التسوق.
+cart.browse_books: تصفح الكتب
+cart.confirm_remove: هل أنت متأكد أنك تريد إزالة "%title%" من سلتك؟
+
+# Checkout
+checkout.title: الدفع
+checkout.shipping_address: عنوان الشحن
+checkout.use_saved_address: استخدم عنواناً محفوظاً
+checkout.use_this_address: استخدم هذا العنوان
+checkout.or_fill_new: "أو املأ عنواناً جديداً أدناه:"
+checkout.continue_to_review: المتابعة إلى المراجعة
+checkout.back_to_cart: العودة إلى السلة
+checkout.review_title: مراجعة طلبك
+checkout.review_order: مراجعة الطلب
+checkout.order_items: عناصر الطلب
+checkout.order_total: إجمالي الطلب
+checkout.subtotal: المجموع الفرعي
+checkout.shipping: الشحن
+checkout.shipping_free: مجاني
+checkout.confirm_order: تأكيد الطلب
+checkout.change_address: تغيير العنوان
+checkout.complete_title: تم تأكيد الطلب
+checkout.order_confirmed: تم تأكيد طلبك بنجاح!
+checkout.order_summary: ملخص الطلب
+
+# Forms
+form.full_name: الاسم الكامل
+form.full_name_placeholder: محمد أحمد
+form.phone: رقم الهاتف
+form.phone_placeholder: "+216 12 345 678"
+form.street: عنوان الشارع
+form.street_placeholder: "123 الشارع الرئيسي"
+form.city: المدينة
+form.city_placeholder: تونس
+form.zip: الرمز البريدي
+form.zip_placeholder: "1000"
+form.country: الدولة
+form.label: "تسمية العنوان (مثلاً: المنزل، العمل)"
+form.label_placeholder: "مثلاً: المنزل، العمل"
+form.set_as_default: تعيين كعنوان افتراضي
+form.email: البريد الإلكتروني
+form.password: كلمة المرور
+form.confirm_password: تأكيد كلمة المرور
+form.first_name: الاسم الأول
+form.last_name: اسم العائلة
+form.agree_terms: أوافق على الشروط والأحكام
+
+# Profile
+profile.title: الملف الشخصي
+profile.my_profile: ملفي الشخصي
+profile.addresses: العناوين
+profile.edit_address: تعديل العنوان
+profile.add_address: إضافة عنوان
+profile.orders: الطلبات
+profile.change_password: تغيير كلمة المرور
+profile.save_changes: حفظ التغييرات
+
+# Orders
+orders.title: الطلبات
+orders.my_orders: طلباتي
+orders.order_number: رقم الطلب #
+orders.order_date: تاريخ الطلب
+orders.status: الحالة
+orders.total: الإجمالي
+orders.view_details: عرض التفاصيل
+orders.no_orders: لا توجد طلبات بعد
+orders.no_orders_message: لم تقم بتقديم أي طلبات بعد. ابدأ التسوق لرؤية طلباتك هنا.
+
+# Categories
+categories.title: الفئات
+categories.all_categories: جميع الفئات
+categories.no_categories: لا توجد فئات متاحة
+categories.browse_books: تصفح الكتب
+
+# Publishers
+publishers.title: الناشرون
+publishers.all_publishers: جميع الناشرين
+publishers.no_publishers: لا يوجد ناشرون متاحون
+
+# Auth
+auth.login: تسجيل الدخول
+auth.login_title: تسجيل الدخول إلى متجر الكتب
+auth.register: التسجيل
+auth.register_title: إنشاء حساب
+auth.email: عنوان البريد الإلكتروني
+auth.password: كلمة المرور
+auth.remember_me: تذكرني
+auth.forgot_password: نسيت كلمة المرور؟
+auth.already_have_account: لديك حساب بالفعل؟
+auth.dont_have_account: ليس لديك حساب؟
+
+# Messages
+message.cart_empty: سلتك فارغة.
+message.cart_added: تمت إضافة الكتاب إلى السلة.
+message.cart_updated: تم تحديث السلة.
+message.item_removed: تمت إزالة العنصر من السلة.
+message.order_confirmed: تم تأكيد طلبك بنجاح!
+message.address_saved: تم حفظ عنوان الشحن.
+message.invalid_token: رمز أمان غير صالح. يرجى المحاولة مرة أخرى.
+message.invalid_cart_token: رمز سلة غير صالح.
+message.book_out_of_stock: هذا الكتاب غير متوفر في المخزون.
+message.not_enough_stock: لا يوجد مخزون كافٍ متاح.
+message.profile_updated: تم تحديث الملف الشخصي بنجاح.
+message.password_changed: تم تغيير كلمة المرور بنجاح.
+message.invalid_address: عنوان غير صالح تم اختياره.
+message.invalid_shipping_address: عنوان شحن غير صالح. يرجى تقديم عنوان جديد.
+message.provide_shipping_address: يرجى تقديم عنوان الشحن.
+
+# Errors
+error.404_title: الصفحة غير موجودة
+error.404_message: الصفحة التي تبحث عنها غير موجودة.
+error.500_title: خطأ في الخادم
+error.500_message: حدث خطأ ما من جانبنا. يرجى المحاولة مرة أخرى لاحقاً.
+error.access_denied: تم رفض الوصول
+error.not_found: غير موجود
+
+# Empty States
+empty.no_items: لم يتم العثور على عناصر
+empty.no_items_message: لا توجد عناصر لعرضها في الوقت الحالي.
+
+# Footer
+footer.quick_links: روابط سريعة
+footer.account: الحساب
+footer.connect_with_us: تواصل معنا
+footer.social_message: تابعنا على وسائل التواصل الاجتماعي للحصول على آخر التحديثات وتوصيات الكتب.
+footer.description: متجر الكتب الإلكتروني الموثوق به للحصول على كتب عالية الجودة وخدمة ممتازة. اكتشف قراءتك القادمة اليوم.
+
+# Language Switcher
+lang.english: الإنجليزية
+lang.french: الفرنسية
+lang.arabic: العربية
+lang.switch: تغيير اللغة
+
+# Admin/Dashboard
+admin.dashboard: لوحة التحكم
+admin.books: الكتب
+admin.categories: الفئات
+admin.authors: المؤلفون
+admin.publishers: الناشرون
+admin.orders: الطلبات
+admin.users: المستخدمون
+admin.addresses: العناوين

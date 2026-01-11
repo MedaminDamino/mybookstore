@@ -1,0 +1,35 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'Orders'|trans }} - MyBookstore{% endblock %}
+
+{% block body %}
+    <h1 class='h3 mb-3'>{{ 'My orders'|trans }}</h1>
+    <div class='card shadow-sm'>
+        <div class='table-responsive'>
+            <table class='table mb-0'>
+                <thead>
+                    <tr>
+                        <th>{{ 'Order'|trans }}</th>
+                        <th>{{ 'Date'|trans }}</th>
+                        <th>{{ 'Status'|trans }}</th>
+                        <th>{{ 'Total'|trans }}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for order in orders %}
+                        <tr>
+                            <td>#{{ order.id }}</td>
+                            <td>{{ order.createdAt|date('Y-m-d H:i') }}</td>
+                            <td>{{ order.status }}</td>
+                            <td>{{ order.total }} {{ 'EUR'|trans }}</td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan='4' class='text-muted'>{{ 'No orders yet.'|trans }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+{% endblock %}

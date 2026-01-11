@@ -1,0 +1,6 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='600' height='900' viewBox='0 0 600 900'>
+    <rect width='600' height='900' fill='#f2f4f7'/>
+    <rect x='60' y='80' width='480' height='740' fill='#ffffff' stroke='#d7dbe0' stroke-width='4'/>
+    <text x='300' y='420' font-size='42' font-family='Arial, sans-serif' fill='#556070' text-anchor='middle'>MyBookstore</text>
+    <text x='300' y='480' font-size='20' font-family='Arial, sans-serif' fill='#8a95a5' text-anchor='middle'>Cover Placeholder</text>
+</svg>

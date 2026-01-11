@@ -1,0 +1,54 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'Confirm order'|trans }} - MyBookstore{% endblock %}
+
+{% block body %}
+    <h1 class='h3 mb-3'>{{ 'Confirm your order'|trans }}</h1>
+
+    <div class='row g-4'>
+        <div class='col-lg-7'>
+            <div class='card shadow-sm mb-3'>
+                <div class='card-body'>
+                    <h2 class='h5 mb-2'>{{ 'Shipping address'|trans }}</h2>
+                    <p class='mb-1'>{{ address.fullName }}</p>
+                    <p class='mb-1'>{{ address.phone }}</p>
+                    <p class='mb-0'>{{ address.street }}, {{ address.city }} {{ address.zip }}, {{ address.country }}</p>
+                </div>
+            </div>
+            <div class='card shadow-sm'>
+                <div class='card-body'>
+                    <h2 class='h5 mb-3'>{{ 'Order items'|trans }}</h2>
+                    <ul class='list-group list-group-flush'>
+                        {% set total = 0 %}
+                        {% for item in cart.items %}
+                            {% set lineTotal = item.unitPrice * item.quantity %}
+                            {% set total = total + lineTotal %}
+                            <li class='list-group-item d-flex justify-content-between'>
+                                <span>{{ item.book.title }} x{{ item.quantity }}</span>
+                                <span>{{ lineTotal|number_format(2, '.', '') }} {{ 'EUR'|trans }}</span>
+                            </li>
+                        {% endfor %}
+                        <li class='list-group-item d-flex justify-content-between fw-semibold'>
+                            <span>{{ 'Total'|trans }}</span>
+                            <span>{{ total|number_format(2, '.', '') }} {{ 'EUR'|trans }}</span>
+                        </li>
+                    </ul>
+                    <form method='post' action='{{ path('checkout_complete') }}' class='mt-3'>
+                        <input type='hidden' name='address_id' value='{{ address.id }}'>
+                        <input type='hidden' name='_token' value='{{ csrf_token('checkout_confirm') }}'>
+                        <button class='btn btn-success'>{{ 'Confirm order'|trans }}</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class='col-lg-5'>
+            <div class='card shadow-sm'>
+                <div class='card-body'>
+                    <h2 class='h5 mb-3'>{{ 'Need changes?'|trans }}</h2>
+                    <p class='text-muted'>{{ 'You can go back to your cart if you need to update quantities.'|trans }}</p>
+                    <a class='btn btn-outline-secondary' href='{{ path('cart_index') }}'>{{ 'Back to cart'|trans }}</a>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

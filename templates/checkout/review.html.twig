@@ -1,0 +1,119 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Review Order - MyBookstore{% endblock %}
+
+{% block body %}
+    <div class="container py-4">
+        <h1 class="mb-4">
+            <i class="bi bi-check-circle"></i> Review Your Order
+        </h1>
+
+        <div class="row">
+            <div class="col-lg-8">
+                {# Shipping Address Summary #}
+                <div class="card shadow-sm mb-4">
+                    <div class="card-header text-white">
+                        <h5 class="mb-0">
+                            <i class="bi bi-geo-alt"></i> Shipping Address
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <p class="mb-1"><strong>{{ address.fullName }}</strong></p>
+                        {% if address.phone %}
+                            <p class="mb-1"><i class="bi bi-telephone"></i> {{ address.phone }}</p>
+                        {% endif %}
+                        <p class="mb-0">
+                            {{ address.street }}<br>
+                            {{ address.city }}, {{ address.zip }}<br>
+                            {{ address.country }}
+                        </p>
+                        <div class="mt-3">
+                            <a href="{{ path('checkout_index') }}" class="btn btn-sm btn-outline-secondary">
+                                <i class="bi bi-pencil"></i> Change Address
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                {# Order Items #}
+                <div class="card shadow-sm mb-4">
+                    <div class="card-header text-white">
+                        <h5 class="mb-0">
+                            <i class="bi bi-cart-check"></i> Order Items
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Product</th>
+                                        <th>Quantity</th>
+                                        <th class="text-end">Price</th>
+                                        <th class="text-end">Subtotal</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for item in cart.items %}
+                                        <tr>
+                                            <td>
+                                                <strong>{{ item.book.title }}</strong>
+                                            </td>
+                                            <td>{{ item.quantity }}</td>
+                                            <td class="text-end">{{ item.unitPrice|number_format(2) }} TND</td>
+                                            <td class="text-end">
+                                                <strong>{{ (item.unitPrice * item.quantity)|number_format(2) }} TND</strong>
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                                <tfoot>
+                                    <tr>
+                                        <td colspan="3" class="text-end"><strong>Total:</strong></td>
+                                        <td class="text-end">
+                                            <strong class="text-primary fs-5">{{ total|number_format(2) }} TND</strong>
+                                        </td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {# Confirmation Card #}
+            <div class="col-lg-4">
+                <div class="card shadow-sm sticky-top">
+                    <div class="card-header bg-success text-white">
+                        <h5 class="mb-0">
+                            <i class="bi bi-check-circle"></i> Confirm Order
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <p class="text-muted small mb-4">
+                            Please review your order details above. Once confirmed, your order will be processed and you'll receive a confirmation email.
+                        </p>
+
+                        <form method="post" action="{{ path('checkout_complete') }}">
+                            <input type="hidden" name="_token" value="{{ csrf_token('checkout_confirm') }}">
+                            <button type="submit" class="btn btn-success w-100 btn-lg">
+                                <i class="bi bi-check-circle"></i> Confirm Order
+                            </button>
+                        </form>
+
+                        <div class="mt-3">
+                            <a href="{{ path('checkout_index') }}" class="btn btn-outline-secondary w-100">
+                                <i class="bi bi-arrow-left"></i> Back to Address
+                            </a>
+                        </div>
+                        <div class="mt-2">
+                            <a href="{{ path('cart_index') }}" class="btn btn-outline-secondary w-100">
+                                <i class="bi bi-cart"></i> Back to Cart
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Order Confirmed - MyBookstore{% endblock %}
+
+{% block body %}
+    <div class="container py-5">
+        <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow-lg border-success border-2">
+                <div class="card-header bg-success text-white text-center py-4">
+                    <i class="bi bi-check-circle order-confirmed-icon"></i>
+                    <h2 class="mt-3 mb-0">Order Confirmed!</h2>
+                </div>
+                <div class="card-body p-5 text-center">
+                    <p class="lead mb-4">Thank you for your order! Your order has been successfully placed.</p>
+                    
+                    <div class="alert alert-info text-start">
+                        <h5 class="alert-heading"><i class="bi bi-info-circle"></i> Order Details</h5>
+                        <hr>
+                        <p class="mb-1"><strong>Order ID:</strong> #{{ order.id }}</p>
+                        <p class="mb-1"><strong>Order Date:</strong> {{ order.createdAt|date('F d, Y H:i') }}</p>
+                        <p class="mb-1"><strong>Status:</strong> <span class="badge bg-success">{{ order.status }}</span></p>
+                        <p class="mb-0"><strong>Total:</strong> <span class="text-primary fs-5">{{ order.total }} TND</span></p>
+                    </div>
+
+                    <div class="mt-4">
+                        <a href="{{ path('order_index') }}" class="btn btn-primary btn-lg me-2">
+                            <i class="bi bi-receipt"></i> View My Orders
+                        </a>
+                        <a href="{{ path('book_index') }}" class="btn btn-outline-primary btn-lg">
+                            <i class="bi bi-book"></i> Continue Shopping
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+{% endblock %}

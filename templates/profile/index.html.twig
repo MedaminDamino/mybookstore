@@ -1,0 +1,57 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Profile - MyBookstore{% endblock %}
+
+{% block body %}
+    <div class="container py-4">
+        <h1 class="mb-4">
+        <i class="bi bi-person-circle"></i> My Profile
+    </h1>
+
+    <div class="row">
+        <div class="col-lg-3 mb-4">
+            <div class="card shadow-sm">
+                <div class="list-group list-group-flush">
+                    <a href="{{ path('profile_index') }}" class="list-group-item list-group-item-action active">
+                        <i class="bi bi-person"></i> Profile Information
+                    </a>
+                    <a href="{{ path('order_index') }}" class="list-group-item list-group-item-action">
+                        <i class="bi bi-receipt"></i> Orders
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-9">
+            <div class="card shadow-sm">
+                <div class="card-header text-white">
+                    <h5 class="mb-0">Profile Information</h5>
+                </div>
+                <div class="card-body">
+                    {{ form_start(profileForm) }}
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                {{ form_row(profileForm.email) }}
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                {{ form_row(profileForm.phone) }}
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                {{ form_row(profileForm.firstName) }}
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                {{ form_row(profileForm.lastName) }}
+                            </div>
+                        </div>
+                        <div class="mt-3">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-save"></i> Save Changes
+                            </button>
+                        </div>
+                    {{ form_end(profileForm) }}
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+{% endblock %}

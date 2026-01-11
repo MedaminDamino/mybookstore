@@ -1,0 +1,164 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'cart.title'|trans }} - MyBookstore{% endblock %}
+
+{% block body %}
+    <div class="container py-4">
+        <div class="cart-header mb-4">
+            <h1 class="h2 mb-1">{{ 'cart.your_cart'|trans }}</h1>
+            <p class="text-muted mb-0">{{ cartItems|length }} {{ (cartItems|length == 1 ? 'cart.items_count' : 'cart.items_count_plural')|trans }}</p>
+        </div>
+
+        {% if cartItems is not empty and cartItems|length > 0 %}
+            <div class="cart-wrapper">
+                <div class="card shadow-sm cart-table-card">
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-hover mb-0 cart-table">
+                                <thead class="cart-table-header">
+                                    <tr>
+                                        <th class="cart-col-book">{{ 'cart.book'|trans }}</th>
+                                        <th class="cart-col-price">{{ 'cart.unit_price'|trans }}</th>
+                                        <th class="cart-col-quantity">{{ 'cart.quantity'|trans }}</th>
+                                        <th class="cart-col-total">{{ 'cart.total'|trans }}</th>
+                                        <th class="cart-col-actions"></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for item in cartItems %}
+                                        {% set lineTotal = item.unit_price * item.quantity %}
+                                        <tr class="cart-item-row">
+                                            <td class="cart-col-book">
+                                                <div class="cart-item-book">
+                                                    <div class="cart-item-cover">
+                                                        {% if item.book.coverImageName %}
+                                                            <img src="{{ asset('uploads/covers/' ~ item.book.coverImageName) }}" 
+                                                                 alt="{{ item.book.title }}" 
+                                                                 class="cart-item-image"
+                                                                 loading="lazy"
+                                                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                                            <div class="cart-item-placeholder" style="display: none;">
+                                                                <i class="bi bi-book"></i>
+                                                            </div>
+                                                        {% else %}
+                                                            <div class="cart-item-placeholder">
+                                                                <i class="bi bi-book"></i>
+                                                            </div>
+                                                        {% endif %}
+                                                    </div>
+                                                    <div class="cart-item-info">
+                                                        <h6 class="cart-item-title">
+                                                            <a href="{{ path('book_show', {slug: item.book.slug ?: item.book.id}) }}">
+                                                                {{ item.book.title }}
+                                                            </a>
+                                                        </h6>
+                                                        {% if item.book.authors|length > 0 %}
+                                                            <p class="cart-item-authors">
+                                                                {% for author in item.book.authors %}
+                                                                    {{ author.name }}{% if not loop.last %}, {% endif %}
+                                                                {% endfor %}
+                                                            </p>
+                                                        {% endif %}
+                                                        {% if item.book.stock < 10 and item.book.stock > 0 %}
+                                                            <span class="cart-item-stock-warning">
+                                                                <i class="bi bi-exclamation-triangle"></i> {{ 'books.only_left'|trans({ '%count%': item.book.stock }) }}
+                                                            </span>
+                                                        {% elseif item.book.stock == 0 %}
+                                                            <span class="cart-item-stock-error">
+                                                                <i class="bi bi-x-circle"></i> {{ 'books.out_of_stock'|trans }}
+                                                            </span>
+                                                        {% endif %}
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td class="cart-col-price">
+                                                <span class="cart-unit-price">{{ item.unit_price|number_format(2, '.', '') }} {{ 'books.currency'|trans }}</span>
+                                            </td>
+                                            <td class="cart-col-quantity">
+                                                <form method="post" action="{{ path('cart_update', {id: item.book.id}) }}" class="cart-quantity-form">
+                                                    <input type="hidden" name="_token" value="{{ csrf_token('update_cart_item_' ~ item.book.id) }}">
+                                                    <div class="cart-quantity-controls">
+                                                        <input type="number" 
+                                                               name="quantity" 
+                                                               value="{{ item.quantity }}" 
+                                                               min="1" 
+                                                               max="{{ item.book.stock }}" 
+                                                               class="form-control cart-quantity-input"
+                                                               required>
+                                                        <button class="btn btn-primary btn-sm cart-update-btn" type="submit" title="{{ 'cart.update_quantity'|trans }}">
+                                                            <i class="bi bi-check-lg"></i>
+                                                        </button>
+                                                    </div>
+                                                </form>
+                                            </td>
+                                            <td class="cart-col-total">
+                                                <strong class="cart-line-total">{{ lineTotal|number_format(2, '.', '') }} {{ 'books.currency'|trans }}</strong>
+                                            </td>
+                                            <td class="cart-col-actions">
+                                                <form method="post" 
+                                                      action="{{ path('cart_remove', {id: item.book.id}) }}" 
+                                                      class="cart-remove-form"
+                                                      onsubmit="return confirmRemoveItem('{{ item.book.title|escape('js') }}');">
+                                                    <input type="hidden" name="_token" value="{{ csrf_token('remove_cart_item_' ~ item.book.id) }}">
+                                                    <button class="btn btn-sm btn-outline-danger cart-remove-btn" type="submit" title="{{ 'cart.remove_from_cart'|trans }}">
+                                                        <i class="bi bi-trash"></i>
+                                                        <span class="d-none d-sm-inline {% if app.request.locale == 'ar' %}me-1{% else %}ms-1{% endif %}">{{ 'cart.remove'|trans }}</span>
+                                                    </button>
+                                                </form>
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                                <tfoot class="cart-table-footer">
+                                    <tr>
+                                        <td colspan="3" class="text-end">
+                                            <strong class="cart-grand-total-label">{{ 'cart.grand_total'|trans }}:</strong>
+                                        </td>
+                                        <td class="cart-grand-total-cell">
+                                            <strong class="cart-grand-total">{{ total|number_format(2, '.', '') }} {{ 'books.currency'|trans }}</strong>
+                                        </td>
+                                        <td></td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cart-actions mt-4">
+                    <div class="d-flex flex-column flex-md-row gap-3 justify-content-md-end align-items-md-center">
+                        <a href="{{ path('home') }}" class="btn btn-outline-secondary cart-continue-btn">
+                            <i class="bi bi-arrow-{% if app.request.locale == 'ar' %}right{% else %}left{% endif %} {% if app.request.locale == 'ar' %}me-2{% else %}me-2{% endif %}"></i>{{ 'common.continue_shopping'|trans }}
+                        </a>
+                        <a href="{{ path('checkout_index') }}" class="btn btn-primary btn-lg cart-checkout-btn">
+                            {{ 'cart.proceed_to_checkout'|trans }}<i class="bi bi-arrow-{% if app.request.locale == 'ar' %}left{% else %}right{% endif %} {% if app.request.locale == 'ar' %}me-2{% else %}ms-2{% endif %}"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        {% else %}
+            <div class="cart-empty-state">
+                <div class="card shadow-sm">
+                    <div class="card-body text-center py-5">
+                        <div class="cart-empty-icon">
+                            <i class="bi bi-cart-x"></i>
+                        </div>
+                        <h3 class="h5 mt-4 mb-2">{{ 'cart.empty_cart'|trans }}</h3>
+                        <p class="text-muted mb-4">{{ 'cart.empty_message'|trans }}</p>
+                        <a href="{{ path('home') }}" class="btn btn-primary btn-lg">
+                            <i class="bi bi-book {% if app.request.locale == 'ar' %}me-2{% else %}me-2{% endif %}"></i>{{ 'cart.browse_books'|trans }}
+                        </a>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+{% endblock %}
+
+{% block javascripts %}
+    <script>
+        function confirmRemoveItem(bookTitle) {
+            return confirm('{{ 'cart.confirm_remove'|trans|replace({'"': '\\"'})|replace({'%title%': "' + bookTitle + '"}) }}');
+        }
+    </script>
+{% endblock %}
